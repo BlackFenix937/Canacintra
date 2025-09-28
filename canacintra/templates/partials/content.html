@@ -1,0 +1,120 @@
+{% load static %}
+<section class="section" style="padding-top:30px">
+  <div class="container">
+
+    <div class="row mb-4 align-items-center">
+      <div class="col-sm-6">
+        <h2 class="posts-entry-title">
+          {% if categoria_filtrada %}
+            Noticias de {{ categoria_filtrada.nombre }}
+          {% else %}
+            Noticias
+          {% endif %}
+        </h2>
+      </div>
+      <div class="col-sm-6 text-sm-end">
+        <div class="dropdown d-inline-block">
+          <button class="btn btn-outline-primary dropdown-toggle" type="button" id="dropdownCategorias" data-bs-toggle="dropdown" aria-expanded="false">
+            Categorías
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="dropdownCategorias">
+            {% for categoria in categorias %}
+              <li>
+                <a class="dropdown-item" href="?categoria={{ categoria.id }}">{{ categoria.nombre }}</a>
+              </li>
+            {% endfor %}
+            <li><hr class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item text-danger" href="{% url 'core:index' %}">Ver todas</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    {% if categoria_filtrada %}
+      <div class="row">
+        {% for pub in publicaciones_filtradas %}
+          <div class="col-lg-4 mb-4">
+            <div class="post-entry-alt">
+              {% if pub.fk_foto_portada %}
+                <a href="{% url 'core:vernoticia' %}?id={{ pub.id }}" class="img-link mb-2 d-block">
+                  <img src="{% static pub.fk_fotoportada.ruta|add:'/'|add:pub.fk_fotoportada.nombre_temporal %}" alt="Imagen de portada" class="img-fluid">
+                </a>
+              {% endif %}
+              <div class="excerpt">
+                <h2>
+                  <a href="{% url 'core:vernoticia' %}?id={{ pub.id }}">{{ pub.titulo }}</a>
+                </h2>
+
+                {% if pub.resumen %}
+                  <p>{{ pub.resumen }}</p>
+                {% endif %}
+
+                <div class="post-meta d-flex align-items-center mb-2">
+                  {% if pub.fk_user %}
+                    <figure class="author-figure me-3 mb-0">
+                      <!-- Aquí puedes poner la foto del usuario si la tienes -->
+                      <img src="{% static 'images/default-user.png' %}" alt="Autor" class="img-fluid rounded-circle" style="width:40px; height:40px;">
+                    </figure>
+                    <span>Por <a href="#">{{ pub.fk_user.username }}</a></span>
+                  {% endif %}
+                  <span class="ms-auto text-muted">{{ pub.created|date:"d M Y" }}</span>
+                </div>
+
+                <p>
+                  <a href="{% url 'core:vernoticia' %}?id={{ pub.id }}" class="read-more">Continua leyendo</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="col-12">
+            <p class="text-center text-muted fs-5">No hay publicaciones en esta categoría.</p>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% for categoria, publicaciones in publicaciones_por_categoria.items %}
+        <h3 class="mt-5">{{ categoria.nombre }}</h3>
+        <div class="row">
+          {% for pub in publicaciones %}
+            <div class="col-lg-4 mb-4">
+              <div class="post-entry-alt">
+                {% if pub.fk_foto_portada %}
+                  <a href="{% url 'core:vernoticia' %}?id={{ pub.id }}" class="img-link mb-2 d-block">
+                    <img src="{% static pub.fk_fotoportada.ruta|add:'/'|add:pub.fk_fotoportada.nombre_temporal %}" alt="Imagen de portada" class="img-fluid">
+                  </a>
+                {% endif %}
+                <div class="excerpt">
+                  <h2>
+                    <a href="{% url 'core:vernoticia' %}?id={{ pub.id }}">{{ pub.titulo }}</a>
+                  </h2>
+
+                  {% if pub.resumen %}
+                    <p>{{ pub.resumen }}</p>
+                  {% endif %}
+
+                  <div class="post-meta d-flex align-items-center mb-2">
+                    {% if pub.fk_user %}
+                      <figure class="author-figure me-3 mb-0">
+                        <img src="{% static 'images/default-user.png' %}" alt="Autor" class="img-fluid rounded-circle" style="width:40px; height:40px;">
+                      </figure>
+                      <span>Por <a href="#">{{ pub.fk_user.username }}</a></span>
+                    {% endif %}
+                    <span class="ms-auto text-muted">{{ pub.created|date:"d M Y" }}</span>
+                  </div>
+
+                  <p>
+                    <a href="{% url 'core:vernoticia' %}?id={{ pub.id }}" class="read-more">Continua leyendo</a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endfor %}
+    {% endif %}
+
+  </div>
+</section>
