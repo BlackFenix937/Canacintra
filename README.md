@@ -278,5 +278,3 @@ Proyecto desarrollado con fines académicos e institucionales.
 # Autor
 
 **BlackFenix937** || **Andy de Jesús González Alcázar**
-
-Desarrollado con Django como plataforma de gestión y publicación de contenido institucional para CANACINTRA.
